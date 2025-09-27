@@ -7,7 +7,7 @@
 ***
 ## 📽️ Demo Video
 
-*Link to the demo video:*  
+*Link to the demo video:* [https://youtu.be/IpeqwcvptyA](https://youtu.be/IpeqwcvptyA)
 
 ## 📂 Project Repository
 
