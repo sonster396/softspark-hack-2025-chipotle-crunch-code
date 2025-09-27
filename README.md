@@ -1,5 +1,3 @@
-Here is the improved, easy-to-read README for Mosaic, formatted with subheadings, icons, emojis, and organized sections for clarity in markdown style:
-
 ***
 
 # 🌐 Mosaic
