@@ -2,7 +2,7 @@
 
 # 🌐 Mosaic
 
-**Mosaic** is a platform that blends _professional portfolios_ with a creative _social network_ to inspire, collaborate, and showcase talent. Featuring a sleek, minimalist dark theme inspired by cyberpunk aesthetics, Mosaic empowers creators to connect, share projects, and join dynamic spotlight events.
+**Mosaic** is a platform that blends _professional portfolios_ with a creative _social network_ to inspire, collaborate, and showcase talent. Featuring a sleek, minimalist dark theme inspired by cyberpunk aesthetics, Mosaic empowers creators to connect, share projects, and join dynamic spotlight events. Just like a Mosaic incorporates countless fragments that come together to form a vision greater than the sum of it's parts, we want to provide a platform that helps artists connect and create something that might seem chaotic on the face of it but harmoniously comes together to create breathtaking beauty. It's not just a social platform, it's a gallery of hidden brilliance.
 
 ***
 ## 📽️ Demo Video
