@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mosaic - Creative Collaboration Network</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Cyberpunk Particle Background -->
+    <div class="particle-background" id="particleBackground"></div>
+
+    <!-- Navigation Header -->
+    <nav class="main-nav">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <h1 class="glitch-text" data-text="Mosaic">Mosaic</h1>
+            </div>
+            <div class="nav-menu">
+                <button class="nav-btn active" data-page="home">Home</button>
+                <button class="nav-btn" data-page="spotlight">Spotlight</button>
+                <button class="nav-btn" data-page="explore">Explore</button>
+                <button class="nav-btn" data-page="profile">Profile</button>
+                <button class="nav-btn" data-page="notifications">
+                    Notifications <span class="notification-badge" id="notificationBadge">15</span>
+                </button>
+            </div>
+            <div class="nav-actions">
+                <button class="btn btn--outline btn--sm">Search</button>
+                <div class="profile-avatar">
+                    <img src="https://i.pravatar.cc/150?img=5" alt="User">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Content -->
+    <main class="main-content">
+
+        <!-- HOME PAGE - Three Column Layout -->
+        <div class="page home-page active" data-page="home">
+            <div class="home-layout">
+                
+                <!-- Left Sidebar - Advanced Filters -->
+                <div class="home-sidebar left-sidebar">
+                    <div class="sidebar-section neon-border">
+                        <h3>Advanced Filters</h3>
+                        <div class="filter-controls">
+                            <div class="filter-group">
+                                <label class="form-label">Content Type</label>
+                                <select class="form-control cyber-select" id="contentTypeFilter">
+                                    <option value="">All Content</option>
+                                    <option value="digital-art">Digital Art</option>
+                                    <option value="performance">Performance Art</option>
+                                    <option value="music">Music Production</option>
+                                    <option value="interactive">Interactive Art</option>
+                                    <option value="ai-art">AI Art</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label class="form-label">Skills</label>
+                                <select class="form-control cyber-select" id="skillsFilter">
+                                    <option value="">All Skills</option>
+                                    <option value="ai-art">AI Art</option>
+                                    <option value="neural-networks">Neural Networks</option>
+                                    <option value="digital-painting">Digital Painting</option>
+                                    <option value="3d-modeling">3D Modeling</option>
+                                    <option value="sound-design">Sound Design</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label class="form-label">Employment Status</label>
+                                <select class="form-control cyber-select" id="employmentFilter">
+                                    <option value="">All Status</option>
+                                    <option value="freelance">Open to Freelance</option>
+                                    <option value="collaborating">Collaborating</option>
+                                    <option value="available">Available</option>
+                                    <option value="hiring">Hiring</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label class="form-label">Engagement Level</label>
+                                <select class="form-control cyber-select" id="engagementFilter">
+                                    <option value="">All Levels</option>
+                                    <option value="high">High (1000+ views)</option>
+                                    <option value="medium">Medium (500-1000 views)</option>
+                                    <option value="emerging">Emerging (&lt;500 views)</option>
+                                </select>
+                            </div>
+                            <button class="btn btn--primary btn--full-width cyber-btn" id="applyFilters">Apply Filters</button>
+                            <button class="btn btn--outline btn--full-width" id="resetHomeFilters">Reset</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Center Feed -->
+                <div class="home-feed">
+                    <div class="feed-header">
+                        <h2 class="glitch-text-sm">Creative Feed</h2>
+                        <div class="feed-sort">
+                            <select class="form-control cyber-select" id="feedSort">
+                                <option value="trending">Trending</option>
+                                <option value="recent">Most Recent</option>
+                                <option value="popular">Most Popular</option>
+                                <option value="collaborative">Most Collaborative</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="feed-container" id="homeFeedContainer">
+                        <!-- Feed posts will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Right Sidebar - Spotlight Mini -->
+                <div class="home-sidebar right-sidebar">
+                    <div class="sidebar-section neon-border">
+                        <h3>🔥 Trending Events</h3>
+                        <div class="trending-events" id="trendingEvents">
+                            <!-- Trending events will be populated -->
+                        </div>
+                    </div>
+                    
+                    <div class="sidebar-section neon-border">
+                        <h3>🤖 AI Recommendations</h3>
+                        <div class="ai-recommendations" id="aiRecommendations">
+                            <!-- AI recommendations will be populated -->
+                        </div>
+                    </div>
+
+                    <div class="sidebar-section neon-border">
+                        <h3>⚡ Quick Actions</h3>
+                        <div class="quick-actions">
+                            <button class="btn btn--primary btn--sm btn--full-width cyber-btn" onclick="createPost()">Create Post</button>
+                            <button class="btn btn--outline btn--sm btn--full-width" onclick="startCollaboration()">Start Collaboration</button>
+                            <button class="btn btn--outline btn--sm btn--full-width" onclick="launchCompetition()">Launch Competition</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SPOTLIGHT PAGE - Keep Amazing as is -->
+        <div class="page spotlight-page" data-page="spotlight">
+            
+            <!-- Hero Banner Section -->
+            <section class="hero-section">
+                <div class="hero-content">
+                    <div class="hero-stats">
+                        <div class="stat-counter">
+                            <span class="stat-number" data-target="52341">0</span>
+                            <span class="stat-label">Active Creatives</span>
+                        </div>
+                        <div class="stat-counter">
+                            <span class="stat-number" data-target="1247">0</span>
+                            <span class="stat-label">Live Projects</span>
+                        </div>
+                        <div class="stat-counter">
+                            <span class="stat-number" data-target="3456">0</span>
+                            <span class="stat-label">Collaborations</span>
+                        </div>
+                        <div class="stat-counter">
+                            <span class="stat-number" data-target="8932">0</span>
+                            <span class="stat-label">Remixes</span>
+                        </div>
+                    </div>
+                    <h1 class="hero-title">
+                        <span class="typewriter" data-text="Break Reality. Create The Impossible.">Break Reality. Create The Impossible.</span>
+                    </h1>
+                    <p class="hero-subtitle">Where human creativity meets artificial intelligence in the ultimate creative battlefield</p>
+                    <div class="hero-actions">
+                        <button class="btn btn--primary btn--lg cyber-btn" onclick="joinSpotlight()">Enter The Arena</button>
+                        <button class="btn btn--outline btn--lg" onclick="watchLive()">🔴 Watch Live</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Ongoing Competitions Section -->
+            <section class="competitions-section">
+                <div class="section-header">
+                    <h2 class="glitch-text-sm">🏆 Ongoing Competitions</h2>
+                    <div class="view-toggle">
+                        <button class="toggle-btn active" data-view="grid">Grid</button>
+                        <button class="toggle-btn" data-view="list">List</button>
+                    </div>
+                </div>
+                <div class="competitions-container" id="competitionsContainer">
+                    <!-- Competitions will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Remix & Collaborate Section -->
+            <section class="collaborations-section">
+                <div class="section-header">
+                    <h2 class="glitch-text-sm">🔄 Remix & Collaborate</h2>
+                    <div class="collaboration-filters">
+                        <select class="form-control cyber-select" id="collabTypeFilter">
+                            <option value="">All Types</option>
+                            <option value="remix-ready">Remix Ready</option>
+                            <option value="open-collab">Open Collaboration</option>
+                            <option value="skill-swap">Skill Swap</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="collaborations-container" id="collaborationsContainer">
+                    <!-- Collaborations will be populated by JavaScript -->
+                </div>
+            </section>
+
+            <!-- Hall of Fame Section -->
+            <section class="highlights-section">
+                <div class="section-header">
+                    <h2 class="glitch-text-sm">👑 Hall of Fame</h2>
+                    <div class="highlight-tabs">
+                        <button class="tab-btn active" data-highlight="winners">Winners</button>
+                        <button class="tab-btn" data-highlight="trending">Trending</button>
+                        <button class="tab-btn" data-highlight="legendary">Legendary</button>
+                    </div>
+                </div>
+                <div class="highlights-content" id="highlightsContent">
+                    <!-- Highlights will be populated by JavaScript -->
+                </div>
+            </section>
+        </div>
+
+        <!-- EXPLORE PAGE -->
+        <div class="page explore-page" data-page="explore">
+            <div class="explore-layout">
+                
+                <!-- Main Feed -->
+                <div class="explore-feed">
+                    <div class="section-header">
+                        <h2 class="glitch-text-sm">🔍 Discover Projects</h2>
+                        <div class="live-indicator">
+                            <span class="pulse-dot"></span>
+                            <span>Live Updates</span>
+                        </div>
+                    </div>
+                    <div class="projects-grid" id="exploreProjectsGrid">
+                        <!-- Projects will be populated by JavaScript -->
+                    </div>
+                </div>
+
+                <!-- Sidebar -->
+                <div class="explore-sidebar">
+                    <div class="sidebar-section neon-border">
+                        <h3>🚀 Epic Projects</h3>
+                        <div class="epic-projects" id="epicProjects">
+                            <!-- Epic projects will be populated -->
+                        </div>
+                    </div>
+
+                    <!-- Filters -->
+                    <div class="sidebar-section neon-border">
+                        <h3>🎯 Discovery Filters</h3>
+                        <div class="filter-controls">
+                            <div class="filter-group">
+                                <label class="form-label">Medium</label>
+                                <select class="form-control cyber-select" id="mediumFilter">
+                                    <option value="">All Mediums</option>
+                                    <option value="performance">Performance</option>
+                                    <option value="digital-art">Digital Art</option>
+                                    <option value="interactive">Interactive</option>
+                                    <option value="vr">VR/AR</option>
+                                    <option value="ai-art">AI Art</option>
+                                </select>
+                            </div>
+                            <div class="filter-group">
+                                <label class="form-label">Difficulty</label>
+                                <select class="form-control cyber-select" id="difficultyFilter">
+                                    <option value="">All Levels</option>
+                                    <option value="intermediate">Intermediate</option>
+                                    <option value="advanced">Advanced</option>
+                                    <option value="expert">Expert</option>
+                                    <option value="legendary">Legendary</option>
+                                </select>
+                            </div>
+                            <button class="btn btn--primary btn--sm btn--full-width" onclick="applyExploreFilters()">Apply Filters</button>
+                        </div>
+                    </div>
+
+                    <!-- Trending Creators -->
+                    <div class="sidebar-section neon-border">
+                        <h3>⭐ Trending Creators</h3>
+                        <div class="trending-creators" id="exploreTrendingCreators">
+                            <!-- Creators will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- PROFILE PAGE -->
+        <div class="page profile-page" data-page="profile">
+            <div class="profile-layout">
+                
+                <!-- Profile Header -->
+                <div class="profile-header neon-border" id="profileHeader">
+                    <!-- Profile info will be populated by JavaScript -->
+                </div>
+
+                <!-- Profile Content Grid -->
+                <div class="profile-content-grid">
+                    
+                    <!-- Current Work -->
+                    <div class="profile-section neon-border">
+                        <h3>🎨 Current Work</h3>
+                        <div class="current-work" id="currentWork">
+                            <!-- Current work will be populated -->
+                        </div>
+                    </div>
+
+                    <!-- Stats Cards -->
+                    <div class="profile-section neon-border">
+                        <h3>📊 Professional Stats</h3>
+                        <div class="stats-cards" id="statsCards">
+                            <!-- Stats will be populated -->
+                        </div>
+                    </div>
+
+                    <!-- Badges & Achievements -->
+                    <div class="profile-section neon-border">
+                        <h3>🏆 Badges & Achievements</h3>
+                        <div class="badges-container" id="badgesContainer">
+                            <!-- Badges will be populated -->
+                        </div>
+                    </div>
+
+                    <!-- Skills & Endorsements -->
+                    <div class="profile-section neon-border">
+                        <h3>⚡ Skills & Endorsements</h3>
+                        <div class="skills-container" id="skillsContainer">
+                            <!-- Skills will be populated -->
+                        </div>
+                    </div>
+
+                    <!-- Recent Activity -->
+                    <div class="profile-section neon-border">
+                        <h3>📈 Recent Activity</h3>
+                        <div class="activity-feed" id="activityFeed">
+                            <!-- Activity will be populated -->
+                        </div>
+                    </div>
+
+                    <!-- Portfolio Highlights -->
+                    <div class="profile-section neon-border">
+                        <h3>🎭 Portfolio Highlights</h3>
+                        <div class="portfolio-grid" id="portfolioGrid">
+                            <!-- Portfolio will be populated -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- NOTIFICATIONS PAGE -->
+        <div class="page notifications-page" data-page="notifications">
+            <div class="notifications-layout">
+                <h2 class="glitch-text-sm">📫 Notifications</h2>
+                
+                <!-- Notification Tabs -->
+                <div class="notification-tabs">
+                    <button class="tab-btn active" data-tab="general">General</button>
+                    <button class="tab-btn" data-tab="connections">Connection Requests</button>
+                    <button class="tab-btn" data-tab="referrals">Referrals</button>
+                </div>
+
+                <!-- Notification Content -->
+                <div class="notification-content">
+                    <div class="tab-content active" data-tab="general">
+                        <div class="notifications-list" id="generalNotifications">
+                            <!-- General notifications will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" data-tab="connections">
+                        <div class="notifications-list" id="connectionNotifications">
+                            <!-- Connection notifications will be populated by JavaScript -->
+                        </div>
+                    </div>
+                    
+                    <div class="tab-content" data-tab="referrals">
+                        <div class="notifications-list" id="referralNotifications">
+                            <!-- Referral notifications will be populated by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- Modals -->
+    <div class="modal hidden" id="projectModal">
+        <div class="modal-content neon-border">
+            <button class="modal-close">&times;</button>
+            <div class="modal-body" id="modalBody">
+                <!-- Modal content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
